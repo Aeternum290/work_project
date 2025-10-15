@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Residencias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles_admin_principal.css">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="sidebar col-md-3 col-lg-2 d-md-block">
+                <div class="position-sticky">
+                    <div class="text-center mb-4 p-3">
+                        <h4 class="text-white"><i class="fas fa-building"></i> <span>Residencias Aeternum</span></h4>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-target="dashboard">
+                                <i class="fas fa-tachometer-alt"></i> <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="usuarios">
+                                <i class="fas fa-users"></i> <span>Usuarios</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="residencias">
+                                <i class="fas fa-home"></i> <span>Residencias</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="facturas">
+                                <i class="fas fa-file-invoice-dollar"></i> <span>Facturas</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="pagos">
+                                <i class="fas fa-money-bill-wave"></i> <span>Pagos</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="areas">
+                                <i class="fas fa-swimming-pool"></i> <span>Áreas Comunes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="reservas">
+                                <i class="fas fa-calendar-check"></i> <span>Reservas</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="nomina">
+                                <i class="fas fa-money-check"></i> <span>Nómina</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="comunicacion">
+                                <i class="fas fa-exclamation-circle"></i> <span>Comunicacion</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-target="iot">
+                                <i class="fas fa-microchip"></i> <span>Dispositivos IoT</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9 col-lg-10 ms-sm-auto px-0">
+                <!-- Navbar -->
+                <nav class="navbar navbar-expand-lg navbar-light bg-white">
+                    <div class="container-fluid">
+                        <button class="navbar-toggler" type="button" id="sidebarToggle">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="d-flex align-items-center ms-auto">
+                            <div class="dropdown">
+                                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                                    id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="user-profile me-2"></div>
+                                    <span class="name"></span>
+
+                                </a>
+                                <span class="mail" style="margin-left: 5rem"></span>
+                                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser">
+                                    <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Perfil</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="#"><i
+                                                class="fas fa-cog me-2"></i>Configuración</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Cerrar
+                                            Sesión</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Dashboard Section -->
+                    <section id="dashboard" class="module-section active">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Dashboard</h1>
+                            <div class="btn-toolbar mb-2 mb-md-0">
+                                <div class="btn-group me-2">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Hoy</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Esta semana</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary">Este mes</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="row">
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stats-card">
+                                    <i class="fas fa-users"></i>
+                                    <div class="number">142</div>
+                                    <div class="label">Residentes Activos</div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stats-card">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                    <div class="number">$24,850</div>
+                                    <div class="label">Ingresos del Mes</div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stats-card">
+                                    <i class="fas fa-home"></i>
+                                    <div class="number">85%</div>
+                                    <div class="label">Ocupación</div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stats-card">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <div class="number">7</div>
+                                    <div class="label">Incidencias Activas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-line me-2"></i>Ingresos Mensuales
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="revenueChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-tasks me-2"></i>Resumen de Estado
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="statusChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Payments -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-history me-2"></i>Pagos Recientes</span>
+                                        <a href="#" class="btn btn-sm btn-primary">Ver todos</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Residente</th>
+                                                        <th>Monto</th>
+                                                        <th>Fecha</th>
+                                                        <th>Método</th>
+                                                        <th>Estado</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>María González</td>
+                                                        <td>$350.00</td>
+                                                        <td>15/08/2023</td>
+                                                        <td>Transferencia</td>
+                                                        <td><span class="badge bg-success">Completado</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Carlos López</td>
+                                                        <td>$280.00</td>
+                                                        <td>14/08/2023</td>
+                                                        <td>Tarjeta</td>
+                                                        <td><span class="badge bg-success">Completado</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ana Martínez</td>
+                                                        <td>$420.00</td>
+                                                        <td>13/08/2023</td>
+                                                        <td>Efectivo</td>
+                                                        <td><span class="badge bg-warning">Pendiente</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Jorge Silva</td>
+                                                        <td>$350.00</td>
+                                                        <td>12/08/2023</td>
+                                                        <td>Transferencia</td>
+                                                        <td><span class="badge bg-success">Completado</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Laura Díaz</td>
+                                                        <td>$350.00</td>
+                                                        <td>11/08/2023</td>
+                                                        <td>Tarjeta</td>
+                                                        <td><span class="badge bg-danger">Rechazado</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Usuarios Section -->
+                    <section id="usuarios" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Usuarios</h1>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal">
+                                <i class="fas fa-plus me-2"></i>Nuevo Usuario
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-users me-2"></i>Lista de Usuarios</span>
+                                <div class="search-box">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Buscar usuario..."
+                                            id="userSearch">
+                                        <button class="btn btn-outline-secondary" type="button">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Nombre</th>
+                                                <th>Email</th>
+                                                <th>Teléfono</th>
+                                                <th>Tipo</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="userTableBody">
+                                            <!-- Los datos se cargarán dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Residencias Section -->
+                    <section id="residencias" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Residencias</h1>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#residenceModal">
+                                <i class="fas fa-plus me-2"></i>Nueva Residencia
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-home me-2"></i>Lista de Residencias</span>
+                                <div class="search-box">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Buscar residencia..."
+                                            id="residenceSearch">
+                                        <button class="btn btn-outline-secondary" type="button">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Dirección</th>
+                                                <th>Habitaciones</th>
+                                                <th>Baños</th>
+                                                <th>Área (m²)</th>
+                                                <th>Precio</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="residenceTableBody">
+                                            <!-- Los datos se cargarán dinámicamente -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Placeholder sections for other modules -->
+                    <section id="facturas" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Facturas</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-file-invoice-dollar fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de facturas estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="pagos" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Pagos</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-money-bill-wave fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de pagos estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="areas" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Áreas Comunes</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-swimming-pool fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de áreas comunes estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="reservas" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Reservas</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-calendar-check fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de reservas estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="nomina" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Nómina</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-money-check fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de nómina estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Quita/Comenta la sección id="incidencias" anterior y pega esto en su lugar -->
+                    <section id="comunicacion" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Comunicación Interna</h1>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body p-0">
+                                <!-- IFRAME que carga admin.html y preserva sus propios CSS/JS -->
+                                <iframe id="ciFrame" src="/admin_comunicacion" title="Comunicación Interna"
+                                    loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <section id="iot" class="module-section">
+                        <div
+                            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                            <h1 class="h2">Gestión de Dispositivos IoT</h1>
+                        </div>
+                        <div class="card">
+                            <div class="card-body text-center py-5">
+                                <i class="fas fa-microchip fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">Módulo en Desarrollo</h4>
+                                <p class="text-muted">La gestión de dispositivos IoT estará disponible próximamente.</p>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userModalLabel">Nuevo Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm">
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="userName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userPhone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="userPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="userType" class="form-label">Tipo de usuario</label>
+                            <select class="form-select" id="userType" required>
+                                <option value="">Seleccionar tipo</option>
+                                <option value="admin">Administrador</option>
+                                <option value="resident">Residente</option>
+                                <option value="staff">Personal</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="saveUser">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Residence Modal -->
+    <div class="modal fade" id="residenceModal" tabindex="-1" aria-labelledby="residenceModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="residenceModalLabel">Nueva Residencia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="residenceForm">
+                        <div class="mb-3">
+                            <label for="residenceAddress" class="form-label">Dirección</label>
+                            <input type="text" class="form-control" id="residenceAddress" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="residenceRooms" class="form-label">Habitaciones</label>
+                                <input type="number" class="form-control" id="residenceRooms" min="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="residenceBathrooms" class="form-label">Baños</label>
+                                <input type="number" class="form-control" id="residenceBathrooms" min="1" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="residenceArea" class="form-label">Área (m²)</label>
+                            <input type="number" class="form-control" id="residenceArea" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="residencePrice" class="form-label">Precio mensual</label>
+                            <input type="number" class="form-control" id="residencePrice" min="0" step="0.01" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="saveResidence">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/script_admin_principal.js"></script>
+</body>
+
+</html>

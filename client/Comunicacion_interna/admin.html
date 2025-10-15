@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comunicación Interna · Admin</title>
+  <link rel="stylesheet" href="/css/base.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>Comunicación Interna · <span class="badge">Administrador</span></h1>
+    <!--     <div class="row">
+      <span class="kbd">/admin</span>
+      <a class="btn-ghost" href="./residente.html">Ver como Residente</a>
+    </div> -->
+  </header>
+
+  <main class="container grid-2">
+    <!-- Muro de anuncios -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Muro de anuncios</h2>
+        <button id="reloadAnuncios" class="btn btn-ghost">↻</button>
+      </div>
+      <form id="formAnuncio" class="row" style="margin-bottom:10px">
+        <input id="anuncioTitulo" type="text" placeholder="Título del anuncio" required />
+        <button class="btn">Publicar</button>
+      </form>
+      <textarea id="anuncioTexto" placeholder="Contenido del anuncio"></textarea>
+      <ul id="listAnuncios" class="list" style="margin-top:12px"></ul>
+    </section>
+
+    <!-- Envío de correos -->
+    <section class="card">
+      <h2>Correos masivos</h2>
+      <div class="row">
+        <input id="correoPara" type="text" placeholder="Destinatarios (Gmail) separados por coma" />
+      </div>
+      <div class="row">
+        <input id="correoAsunto" type="text" placeholder="Asunto" />
+      </div>
+      <textarea id="correoMensaje" placeholder="Mensaje"></textarea>
+      <div class="row">
+        <input id="correoCC" type="text" placeholder="CC (opcional, Gmail, separados por coma)" />
+      </div>
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnSendCorreo" class="btn">Enviar</button>
+      </div>
+    </section>
+
+
+    <!-- CALENDARIO -->
+    <section class="card calendar">
+      <div class="cal-head">
+        <div class="row">
+          <strong>Calendario comunitario</strong>
+          <div class="view-switch">
+            <button id="calPrev" class="btn-ghost">◀</button>
+            <span id="calTitle" class="kbd"></span>
+            <button id="calNext" class="btn-ghost">▶</button>
+          </div>
+        </div>
+        <div class="row">
+          <select id="fTipo">
+            <option value="">Todos</option>
+            <option value="administrativo">Administrativos</option>
+            <option value="social">Sociales</option>
+            <option value="mantenimiento">Mantenimiento</option>
+            <option value="otro">Otros</option>
+          </select>
+
+        </div>
+      </div>
+      <div id="calGridAdmin" style="padding:6px"></div>
+    </section>
+    <!-- Modal Crear/Editar Evento -->
+    <div id="evtModalBack" class="modal-backdrop">
+      <div class="modal">
+        <header>
+          <h3 id="evtModalTitle">Nuevo evento</h3>
+          <button id="evtModalClose" class="btn-ghost">✕</button>
+        </header>
+        <div class="grid">
+          <div>
+            <label>Título</label>
+            <input id="evtTitulo" type="text" placeholder="Reunión de condominio" />
+          </div>
+          <div>
+            <label>Tipo</label>
+            <select id="evtTipo">
+              <option value="administrativo">Administrativo</option>
+              <option value="social">Social</option>
+              <option value="mantenimiento">Mantenimiento</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div>
+            <label>Fecha inicio</label>
+            <input id="evtFecha" type="date" />
+          </div>
+          <div>
+            <label>Hora inicio</label>
+            <input id="evtHora" type="time" value="10:00" />
+          </div>
+          <!--           <div>
+            <label>Duración (min)</label>
+            <input id="evtDur" type="number" min="0" step="15" value="60" />
+          </div> -->
+          <!--           <div>
+            <label>Todo el día</label>
+            <select id="evtAllDay">
+              <option value="0">No</option>
+              <option value="1">Sí</option>
+            </select>
+          </div> -->
+          <div>
+            <label>Visibilidad</label>
+            <select id="evtVis">
+              <option value="public">Pública</option>
+              <option value="private">Privada</option>
+              <option value="segment">Segmentada</option>
+            </select>
+          </div>
+          <div>
+            <label>Ubicación</label>
+            <input id="evtLoc" type="text" placeholder="Sala multiusos" />
+          </div>
+          <!--           <div>
+            <label>Recurrencia</label>
+            <select id="evtRec">
+              <option value="NONE">Ninguna</option>
+              <option value="DAILY">Diaria</option>
+              <option value="WEEKLY">Semanal</option>
+              <option value="MONTHLY">Mensual</option>
+            </select>
+          </div> -->
+          <!--           <div>
+            <label>Intervalo</label>
+            <input id="evtInterval" type="number" min="1" value="1" />
+          </div> -->
+          <!--           <div>
+            <label>Días (WEEKLY, ej: MO,WE,FR)</label>
+            <input id="evtByWeek" type="text" placeholder="MO,WE,FR" />
+          </div> -->
+          <!--           <div>
+            <label>Recurrencia hasta</label>
+            <input id="evtUntil" type="datetime-local" />
+          </div>
+          <div>
+            <label>Recordatorio (min antes)</label>
+            <input id="evtRemind" type="number" min="0" step="5" placeholder="30" />
+          </div> -->
+          <div style="grid-column:1/-1">
+            <label>Descripción</label>
+            <textarea id="evtDesc" placeholder="Detalles del evento"></textarea>
+          </div>
+        </div>
+        <footer>
+          <button id="evtDelete" class="btn-ghost" style="display:none">Eliminar</button>
+          <button id="evtCancel" class="btn-ghost">Cancelar</button>
+          <button id="evtSave" class="btn">Guardar</button>
+        </footer>
+      </div>
+    </div>
+
+
+
+    <!-- Buzón de quejas -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Buzón de quejas</h2>
+        <button id="reloadQuejas" class="btn btn-ghost">↻</button>
+      </div>
+      <table class="table" id="tablaQuejas">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Residente</th>
+            <th>Asunto</th>
+            <th>Fecha</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Votaciones -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Votaciones</h2>
+        <button id="reloadVotos" class="btn btn-ghost">↻</button>
+      </div>
+      <form id="formVotacion" class="row">
+        <input id="votTitulo" type="text" placeholder="Título de la votación" required />
+        <input id="votOpciones" type="text" placeholder="Opciones separadas por coma (Sí,No,...)" required />
+        <button class="btn">Crear</button>
+      </form>
+      <ul id="listVotaciones" class="list" style="margin-top:10px"></ul>
+    </section>
+
+    <!-- Chat comunitario (monitor) -->
+    <section class="card">
+      <h2>Chat comunitario (monitor/admin)</h2>
+      <div id="chatBox" class="chat"></div>
+      <div class="row">
+        <input id="chatMsg" type="text" placeholder="Escribe un mensaje como admin..." />
+        <button id="btnSendChat" class="btn">Enviar</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Comunicación Interna · Residente</title>
+    <link rel="stylesheet" href="/css/base.css" />
+</head>
+
+<body>
+    <style>
+        :root {
+            --bg: #2f4f4f;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #444c4c 0%, #444c4c 100%);
+            border: 1px solid #1e2a55;
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.35);
+        }
+
+        .input,
+        textarea,
+        select {
+            background: #072a5f;
+        }
+    </style>
+    <header class="topbar">
+        <h1>Comunicación Interna · <span class="badge">Residente</span></h1>
+        <!--         <div class="row">
+            <span class="kbd">/residente</span>
+            <a class="btn-ghost" href="./admin.html">Modo Admin</a>
+        </div> -->
+    </header>
+
+    <main class="container grid-2">
+        <!-- Muro -->
+        <section class="card">
+            <div class="card-head">
+                <h2>Muro de anuncios</h2>
+                <button id="reloadAnuncios" class="btn btn-ghost">↻</button>
+            </div>
+            <ul id="listAnuncios" class="list"></ul>
+        </section>
+
+        <!-- CALENDARIO -->
+        <section class="card calendar">
+            <div class="cal-head">
+                <div class="row">
+                    <strong>Calendario comunitario</strong>
+                    <div class="view-switch">
+                        <button id="rcalPrev" class="btn-ghost">◀</button>
+                        <span id="rcalTitle" class="kbd"></span>
+                        <button id="rcalNext" class="btn-ghost">▶</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <select id="rfTipo">
+                        <option value="">Todos</option>
+                        <option value="administrativo">Administrativos</option>
+                        <option value="social">Sociales</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="otro">Otros</option>
+                    </select>
+                </div>
+            </div>
+            <div id="calGridResident" style="padding:6px"></div>
+        </section>
+        <!-- Modal Detalle Evento (Residente) -->
+        <div id="rEvtModalBack" class="modal-backdrop">
+            <div class="modal">
+                <header>
+                    <h3 id="rEvtTitle">Detalle del evento</h3>
+                    <button id="rEvtClose" class="btn-ghost">✕</button>
+                </header>
+                <div>
+                    <div class="meta" id="rEvtWhen"></div>
+                    <div class="meta" id="rEvtWhere"></div>
+                    <p id="rEvtDesc" style="margin-top:8px"></p>
+                </div>
+                <!--                 <footer>
+                    <button id="rEvtNo" class="btn-ghost">No asistiré</button>
+                    <button id="rEvtMaybe" class="btn-ghost">Tal vez</button>
+                    <button id="rEvtYes" class="btn">Asistiré</button>
+                </footer> -->
+            </div>
+        </div>
+
+        <!-- Buzón de quejas -->
+        <section class="card">
+            <h2>Buzón de quejas</h2>
+            <div class="row">
+                <input id="quejaAsunto" type="text" placeholder="Asunto de la queja" />
+            </div>
+            <textarea id="quejaDesc"
+                placeholder="Describe tu caso (se respetará la privacidad según políticas)"></textarea>
+            <div class="row" style="justify-content:flex-end">
+                <button id="btnEnviarQueja" class="btn">Enviar queja</button>
+            </div>
+        </section>
+        <!-- HISTORIAL DEL RESIDENTE -->
+        <section class="card">
+            <div class="card-head">
+                <h2>Mis quejas</h2>
+                <button id="reloadMisQuejas" class="btn btn-ghost">↻</button>
+            </div>
+            <ul id="listMisQuejas" class="list"></ul>
+        </section>
+
+        <!-- Votaciones -->
+        <section class="card">
+            <div class="card-head">
+                <h2>Votaciones activas</h2>
+                <button id="reloadVotos" class="btn btn-ghost">↻</button>
+            </div>
+            <ul id="listVotaciones" class="list"></ul>
+        </section>
+
+        <!-- Chat comunitario -->
+        <section class="card">
+            <h2>Chat comunitario</h2>
+            <div id="chatBox" class="chat"></div>
+            <div class="row">
+                <input id="chatMsg" type="text" placeholder="Escribe tu mensaje…" />
+                <button id="btnSendChat" class="btn">Enviar</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/js/residente.js"></script>
+</body>
+
+</html>

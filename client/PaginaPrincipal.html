@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edificio Aeternum - Panel Principal</title>
+  <link rel="stylesheet" href="/css/styles_pagPrincipal.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <img src="./img/logo.jpeg" alt="Logo del Edificio Aeternum" width="40" height="40" />
+        </div>
+        <div>
+          <h1>Aeternum</h1>
+          <div style="color: var(--muted); font-size: 12px">
+            Panel principal
+          </div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="active" href="#"><span>🏠</span>Inicio</a>
+        <a href="#"><span>ℹ️</span>Mas informacion</a>
+        <a href="/comunicacion"><span>✉</span>Mensajeria</a>
+        <a href="#"><span>🧰</span>Mantenimientos</a>
+        <a href="#"><span>📷</span>Ver camaras</a>
+        <a href="#"><span>👤</span>Mi perfil <span class="badge">3</span></a>
+        <a id="btnLogout" href="#" style="color: #f44336; margin-top: 10px">
+          <span>🚪</span> Cerrar sesión </a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <!-- Header -->
+      <div class="header">
+        <div class="search">🔎 Buscar…</div>
+        <div class="user">
+          <div class="user-info">
+            <div class="name"></div>
+            <!--             <div style="color: var(--muted); font-size: 12px">
+              Departamento B-402
+            </div> -->
+          </div>
+          <!--<div class="avatar"></div>-->
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- Quick actions -->
+        <section class="grid">
+          <div class="quick">
+            <div class="card">
+              <div class="card-body">
+                <div class="kit">
+                  <div class="ic">📅</div>
+                  <div>
+                    <h3 class="card-title">Reservas de Áreas Comunes</h3>
+                    <p class="card-sub">
+                      Consulta disponibilidad y reserva el salón, piscina,
+                      gimnasio, area parrillera
+                    </p>
+                  </div>
+                </div>
+                <div style="
+                      margin-top: 12px;
+                      display: flex;
+                      gap: 10px;
+                      flex-wrap: wrap;
+                    ">
+                  <a class="btn" href="#">Ver disponibilidad</a>
+                  <a class="btn secondary" href="/reservar_area">Mis reservas</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="kit">
+                  <div class="ic">💳</div>
+                  <div>
+                    <h3 class="card-title">Gestión de Pagos</h3>
+                    <p class="card-sub">
+                      Consulta tu estado de cuenta, descarga facturas y paga
+                      en línea.
+                    </p>
+                  </div>
+                </div>
+                <div style="
+                      margin-top: 12px;
+                      display: flex;
+                      gap: 10px;
+                      flex-wrap: wrap;
+                    ">
+                  <a class="btn" href="/pagos">Pagar ahora</a>
+                  <a class="btn secondary" href="/facturas">Ver facturas</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="kit">
+                  <div class="ic">🧯</div>
+                  <div>
+                    <h3 class="card-title">Reporte de Incidentes</h3>
+                    <p class="card-sub">
+                      Reporta fugas, luminarias, portón, ascensor u otros
+                      problemas.
+                    </p>
+                  </div>
+                </div>
+                <div style="margin-top: 12px">
+                  <a class=" btn" href=" /comunicacion">Reportar incidente</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="kit">
+                  <div class="ic">⚡</div>
+                  <div>
+                    <h3 class="card-title">Consumo en Tiempo Real</h3>
+                    <p class="card-sub">
+                      Monitorea agua y energía si hay medidores inteligentes.
+                    </p>
+                  </div>
+                </div>
+                <div style="margin-top: 12px">
+                  <a class="btn" href="#consumo">Ver consumo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 columns: Availability + Payments -->
+        <section class="cols-2">
+          <!-- Disponibilidad -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">Disponibilidad de Áreas (hoy)</h3>
+              <p class="card-sub">
+                Selecciona el área y el horario que prefieras.
+              </p>
+              <div class="slots" style="margin-top: 12px">
+                <div class="slot">
+                  <h4>Salón Social</h4>
+                  <div class="pill ok">Libre • 16:00–18:00</div>
+                </div>
+                <div class="slot">
+                  <h4>Piscina</h4>
+                  <div class="pill busy">Ocupado • 15:00–17:00</div>
+                </div>
+                <div class="slot">
+                  <h4>Gimnasio</h4>
+                  <div class="pill ok">Libre • 17:30–18:30</div>
+                </div>
+                <div class="slot">
+                  <h4>Cancha</h4>
+                  <div class="pill ok">Libre • 18:00–19:00</div>
+                </div>
+                <div class="slot">
+                  <h4>Area Parrillera</h4>
+                  <div class="pill busy">Ocupado • 19:00–21:00</div>
+                </div>
+                <div class="slot">
+                  <h4>Salón de Juegos</h4>
+                  <div class="pill ok">Libre • 20:00–22:00</div>
+                </div>
+              </div>
+              <div style="margin-top: 14px">
+                <a class="btn" href="#">Reservar</a>
+                <a class="btn-link" href="#">Ver calendario completo →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagos -->
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">Estado de Cuenta</h3>
+              <p class="card-sub">Saldo actual y últimas facturas.</p>
+              <div class="row" style="margin-top: 10px">
+                <div>Saldo</div>
+                <div class="amount">Bs. 320,00</div>
+              </div>
+              <div class="list">
+                <div class="row">
+                  <div>Factura #A-1043 • Administración Ago</div>
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <span class="status due">Pendiente</span>
+                    <a class="btn secondary" href="#">Descargar</a>
+                  </div>
+                </div>
+                <div class="row">
+                  <div>Factura #A-1032 • Administración Jul</div>
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <span class="status paid">Pagado</span>
+                    <a class="btn secondary" href="#">Descargar</a>
+                  </div>
+                </div>
+                <div class="row">
+                  <div>Reserva Salón • 12/08</div>
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <span class="status paid">Pagado</span>
+                    <a class="btn secondary" href="#">Recibo</a>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 14px; display: flex; gap: 10px">
+                <a class="btn" href="/pagos">Pagar saldo</a>
+                <a class="btn-link" href="/facturas">Ver todas las facturas →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Consumo -->
+        <section id="consumo" class="card">
+          <div class="card-body">
+            <div style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                ">
+              <div>
+                <h3 class="card-title">Consumo en Tiempo Real</h3>
+                <p class="card-sub">
+                  Ejemplo ilustrativo con datos simulados.
+                </p>
+              </div>
+            </div>
+
+            <div class="chart" style="margin-top: 8px">
+              <!-- Simple SVG chart -->
+              <svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-label="Gráfico de consumo">
+                <defs>
+                  <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#7c9cff" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#6be2be" stop-opacity="1" />
+                  </linearGradient>
+                </defs>
+                <polyline fill="none" stroke="url(#grad)" stroke-width="3"
+                  points="0,120 40,105 80,110 120,92 160,86 200,70 240,75 280,66 320,60 360,66 400,58 440,65 480,61 520,55 560,60 600,50" />
+                <!-- baseline -->
+                <line x1="0" y1="130" x2="600" y2="130" stroke="#223144" />
+              </svg>
+              <div class="legend">
+                <div>⚡ Energía (kWh)</div>
+                <div>💧 Agua (m³) — próximamente</div>
+              </div>
+            </div>
+            <div style="
+                  margin-top: 14px;
+                  display: flex;
+                  gap: 10px;
+                  flex-wrap: wrap;
+                ">
+              <a class="btn secondary" href="#">Ver histórico</a>
+              <a class="btn-link" href="#">Configurar alertas →</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">© 2025 Comunidad Edificio Aeternum</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Reporte de Incidentes -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <header>
+        <strong id="modal-title">Reportar incidente</strong>
+        <button class="btn secondary close" onclick="closeModal()">✕</button>
+      </header>
+      <div class="body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+          <div>
+            <label>Tipo de incidente</label>
+            <select class="input">
+              <option>Fuga de agua</option>
+              <option>Foco quemado</option>
+              <option>Ruido excesivo</option>
+              <option>Ascensor</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label>Ubicación</label>
+            <input class="input" placeholder="Ej: Piso 4, pasillo B" />
+          </div>
+        </div>
+        <div>
+          <label>Descripción</label>
+          <textarea rows="4" placeholder="Describe el problema con el mayor detalle posible…" class="input"></textarea>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <input type="file" id="foto" class="input" />
+          <label for="foto" style="color: var(--muted); font-size: 12px">Adjuntar foto (opcional)</label>
+        </div>
+      </div>
+      <footer>
+        <button class="btn secondary" onclick="closeModal()">Cancelar</button>
+        <button class="btn" onclick="closeModal()">Enviar reporte</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/script_paginaPrincipal.js"></script>
+</body>
+
+</html>

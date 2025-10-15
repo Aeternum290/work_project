@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Reservas - Edificio Aeternum</title>
+  <link href="/css/styles_pagPrincipal.css" rel="stylesheet" />
+  <link href="/css/style_reservas.css" rel="stylesheet" />
+
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <img alt="Logo del Edificio Aeternum" height="32" src="../img/logo.jpeg" style="border-radius: 8px" width="32" />
+      <strong style="margin-left: 0.5rem">Edificio Aeternum</strong>
+    </div>
+    <nav class="nav-right no-print">
+      <a class="btn-ghost" href="/dashboard" style="padding: 0.5rem 0.8rem; border-radius: 10px">Volver al
+        panel</a>
+    </nav>
+  </header>
+  <main class="container">
+    <p class="breadcrumb muted">
+      Panel   /   <a href="reservas.html">Reservas de áreas comunes</a>
+    </p>
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>Crear reserva</h2>
+        <p class="muted">
+          Completa el formulario para reservar un área común. Las reglas de
+          aforo y horarios se validan automáticamente.
+        </p>
+        <form id="reservaForm">
+          <div class="form-row">
+            <div>
+              <label for="area">Área</label>
+              <select id="area" required="">
+                <option value="">Selecciona...</option>
+                <option value="salon">
+                  Salón de eventos (aforo máx. 60)
+                </option>
+                <option value="bbq">Área de BBQ (aforo máx. 20)</option>
+                <option value="reuniones">
+                  Sala de reuniones (aforo máx. 12)
+                </option>
+                <option value="cancha">
+                  Cancha multiuso (aforo máx. 10)
+                </option>
+              </select>
+            </div>
+            <div>
+              <label for="fecha">Fecha</label>
+              <input id="fecha" required="" type="date" />
+            </div>
+          </div>
+          <div class="form-row-3 form-row" style="margin-top: 0.5rem">
+            <div>
+              <label for="inicio">Hora de inicio</label>
+              <select id="inicio" required=""></select>
+            </div>
+            <div>
+              <label for="duracion">Duración</label>
+              <select id="duracion" required="">
+                <option value="1">1 hora</option>
+                <option value="2">2 horas</option>
+                <option value="3">3 horas</option>
+                <option value="4">4 horas</option>
+                <option value="5">5 horas</option>
+                <option value="6">6 horas</option>
+              </select>
+            </div>
+            <div>
+              <label for="asistentes">N.º asistentes</label>
+              <input id="asistentes" min="1" placeholder="Ej. 10" required="" step="1" type="number" />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top: 0.5rem">
+            <div>
+              <label for="departamento">Departamento</label>
+              <input id="departamento" placeholder="Ej. Dpto 7B" required="" />
+            </div>
+            <div>
+              <label for="responsable">Responsable</label>
+              <input id="responsable" placeholder="Nombre y apellido" required="" />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top: 0.5rem">
+            <div>
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" inputmode="tel" placeholder="Ej. 78900000" required="" type="tel" />
+            </div>
+            <div>
+              <label for="notas">Notas (opcional)</label>
+              <input id="notas" placeholder="Observaciones, requerimientos, etc." />
+            </div>
+          </div>
+          <div class="no-print" style="margin-top: 1rem; display: flex; gap: 0.75rem">
+            <button class="btn" type="submit">Reservar</button>
+            <button class="btn-ghost" id="limpiar" type="button">
+              Limpiar
+            </button>
+          </div>
+          <p class="muted" id="msg" style="margin-top: 0.75rem"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Reglas y horarios</h2>
+        <ul class="muted">
+          <li>Horario permitido: <strong>06:00–22:00</strong>.</li>
+          <li>Evitar ruido alto después de las 21:00.</li>
+          <li>El aforo depende del área seleccionada.</li>
+          <li>No se permiten reservas superpuestas para el mismo espacio.</li>
+        </ul>
+        <div style="margin-top: 1rem">
+          <div class="grid grid-3">
+            <div class="card">
+              <strong>Salón</strong><br /><span class="muted">Máx. 60</span>
+            </div>
+            <div class="card">
+              <strong>BBQ</strong><br /><span class="muted">Máx. 20</span>
+            </div>
+            <div class="card">
+              <strong>Reuniones</strong><br /><span class="muted">Máx. 12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card" style="margin-top: 1rem">
+      <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          ">
+        <h2>Reservas registradas</h2>
+        <div class="no-print" style="display: flex; gap: 0.5rem">
+          <button class="btn-ghost" id="exportar">Exportar JSON</button>
+          <button class="btn-ghost" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+      <table id="tabla">
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Fecha</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Asistentes</th>
+            <th>Depto</th>
+            <th>Estado</th>
+            <th class="no-print">Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/script_reservas.js"></script>
+</body>
+
+</html>

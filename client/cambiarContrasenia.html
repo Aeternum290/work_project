@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiar Contraseña</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style_cambiarContraseña.css">
+</head>
+
+<body>
+    <div class="rotate-message">
+        <div>
+            <h2>Por favor, gira tu dispositivo</h2>
+            <p>Esta aplicación está diseñada para usarse en modo horizontal.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="curved_shape"></div>
+        <div class="curved_shape2"></div>
+
+        <!-- Formulario de Recuperación de Contraseña -->
+        <div class="form_box password_recovery">
+            <h2 class="animation" style="--D:0; --S:21;">Reestablecer Contraseña</h2>
+            <form id="recuperarForm">
+                <div class="input_box animation" style="--D:1; --S:22;">
+                    <input type="email" id="correo" required>
+                    <label for="correo">Correo Electrónico</label>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="input_box animation btnEnviarCodigo" style="--D:2; --S:23;">
+                    <button class="btn" type="button" id="enviarCodigoBtn">Enviar Código</button>
+                </div>
+
+                <div id="verificarCodigo" class="verification-section animation" style="--D:3; --S:24; display: none;">
+                    <h3>Verificación por Código</h3>
+                    <p>Ingresa el código de 6 dígitos enviado a tu correo</p>
+                    <div class="pin-inputs">
+                        <input type="text" class="pin-input" maxlength="1" data-index="0">
+                        <input type="text" class="pin-input" maxlength="1" data-index="1">
+                        <input type="text" class="pin-input" maxlength="1" data-index="2">
+                        <input type="text" class="pin-input" maxlength="1" data-index="3">
+                        <input type="text" class="pin-input" maxlength="1" data-index="4">
+                        <input type="text" class="pin-input" maxlength="1" data-index="5">
+                    </div>
+                    <button id="verificarBtn" class="btn">Verificar Código</button>
+                    <div id="contador" class="counter"></div>
+                </div>
+
+                <div id="cambiarContraseña" class="animation" style="--D:4; --S:25; display: none;">
+                    <div class="input_box">
+                        <div class="password-container">
+                            <input type="password" id="nuevaContraseña" name="nueva_contrasenia" required>
+                            <label for="nuevaContraseña">Nueva Contraseña</label>
+                            <i class="fa-solid fa-lock"></i>
+                            <button type="button" class="toggle-password" data-target="nuevaContraseña">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <!-- Barra de fortaleza de contraseña -->
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-segment"></div>
+                                <div class="strength-segment"></div>
+                                <div class="strength-segment"></div>
+                                <div class="strength-segment"></div>
+                                <div class="strength-segment"></div>
+                                <div class="strength-segment"></div>
+                            </div>
+                            <div class="strength-text">Fortaleza de la contraseña</div>
+                        </div>
+                    </div>
+
+                    <div class="input_box">
+                        <div class="password-container">
+                            <input type="password" id="confirmarContraseña" name="confirmar_contrasenia" required>
+                            <label for="confirmarContraseña">Confirmar Contraseña</label>
+                            <i class="fa-solid fa-lock"></i>
+                            <button type="button" class="toggle-password" data-target="confirmarContraseña">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="mensajeConfirmar" class="message"></div>
+                    </div>
+
+                    <div class="input_box">
+                        <button class="btn" type="button" id="cambiarBtn">Cambiar Contraseña</button>
+                    </div>
+                </div>
+
+                <div id="mensaje" class="message" hidden></div>
+
+                <div class="reg_link animation" style="--D:5;--S:26;">
+                    <p><a href="/" class="signinlink">← Volver al inicio de sesión</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info_content password_recovery">
+            <h2 class="animation" style="--D:0;--S:20;">Recupera tu Cuenta</h2>
+            <p class="animation" style="--D:1;--S:21;">
+                Ingrese su correo electrónico para recibir un código de verificación y restablecer tu contraseña.
+            </p>
+        </div>
+    </div>
+
+    <!-- Sidebar de requisitos de contraseña -->
+    <div class="password-requirements-sidebar" id="passwordRequirementsSidebar">
+        <h3 class="requirements-title">Requisitos de la Contraseña</h3>
+        <ul class="requirements-list">
+            <li id="req-length" class="requirement-item">Longitud mínima de 8 caracteres</li>
+            <li id="req-number" class="requirement-item">Al menos un número</li>
+            <li id="req-lower" class="requirement-item">Al menos una letra minúscula</li>
+            <li id="req-upper" class="requirement-item">Al menos una letra mayúscula</li>
+            <li id="req-special" class="requirement-item">Al menos un carácter especial</li>
+        </ul>
+    </div>
+
+    <!-- Overlay para el sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="/js/script_cambiarContraseña.js"></script>
+</body>
+
+</html>

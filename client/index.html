@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeternum - Inicio de Sesion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style_inicioSesion_Registro.css">
+</head>
+
+<body>
+    <div class="rotate-message">
+        <div>
+            <h2>Por favor, gira tu dispositivo</h2>
+            <p>Esta aplicación está diseñada para usarse en modo horizontal.</p>
+        </div>
+    </div>
+
+    <!-- Sidebar 2FA (oculto por defecto) -->
+    <div id="twofaSidebar" class="twofa-sidebar">
+        <div class="twofa-header">
+            <h3>Verificación en dos pasos</h3>
+        </div>
+
+        <div id="twofaSetup" class="twofa-section" style="display:none;">
+            <p>Escanea este QR con Google Authenticator y luego ingresa el código de 6 dígitos.</p>
+            <img id="twofaQr" alt="QR 2FA" />
+        </div>
+
+        <div id="twofaVerify" class="twofa-section" style="display:none;">
+            <div class="input_box">
+                <input type="text" id="totpCode" maxlength="6" required>
+                <label for="totpCode">Código de 6 digitos</label>
+                <i class="fa-solid fa-shield"></i>
+            </div>
+            <div class="input_box">
+                <button type="button" id="twofaConfirmBtn" class="btn">Ingresar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container">
+        <div class="curved_shape"></div>
+        <div class="curved_shape2"></div>
+
+        <!-- Formulario de Login -->
+        <div class="form_box login">
+            <h2 class="animation" style="--D:0; --S:21;">Inicio de Sesion</h2>
+            <form action="#" id="loginForm">
+                <div class="input_box animation" style="--D:1; --S:22;">
+                    <input type="email" id="correo" required spellcheck="false">
+                    <label for="correo">Correo Electrónico</label>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input_box animation" style="--D:2; --S:23;">
+                    <div class="password-container">
+                        <input type="password" id="contraseña" required>
+                        <label for="contraseña">Contraseña</label>
+                        <i class="fa-solid fa-lock"></i>
+                        <button type="button" class="toggle-password" data-target="contraseña">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- reCAPTCHA v2 checkbox (junto al botón) -->
+                <div id="recaptchaLogin" class="g-recaptcha animation"
+                    data-sitekey="6Le4u9IrAAAAALtWRzyBXuZgPMXy9pdCi0jG2yIw" data-theme="dark" style="--D:3;--S:24;">
+                </div><br>
+
+                <p id="mensajeLogin" style="color:red;"></p>
+                <p id="contadorIntentos" style="color: red; display: none;"></p>
+
+                <div class="input_box animation" style="--D:4;--S:25;">
+                    <button class="btn" type="submit" id="loginBtn">Iniciar Sesion</button>
+                </div>
+
+                <div class="reg_link animation" style="--D:5;--S:26;">
+                    <p>¿No tienes cuenta? <a href="#" class="signuplink">Registrate</a></p>
+                </div>
+
+                <div class="reg_link animation" style="--D:6;--S:27;">
+                    <p><a href="/cambiar_contraseña" style="color: #0F52BA;">¿Olvidaste tu contraseña?</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info_content Login">
+            <h2 class="animation" style="--D:0;--S:20;">Bienvenido!</h2>
+            <p class="animation" style="--D:1;--S:21;">
+                Llene los campos para ingresar a la pagina de Aeternum
+            </p>
+        </div>
+
+        <!-- ================Formulario de Registro======================== -->
+        <div class="form_box signup">
+            <h2 class="animation" style="--li:17; --S:0;">Registro</h2>
+            <form action="#" id="registroForm">
+                <div class="input_box animation" style="--li:18; --S:1;">
+                    <input type="text" id="nombre" required spellcheck="false">
+                    <label for="nombre">Nombre</label>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="input_box animation" style="--li:19; --S:2;">
+                    <input type="text" id="apellido" required spellcheck="false">
+                    <label for="apellido">Apellido</label>
+                    <i class="fa-solid fa-user-tag"></i>
+                </div>
+
+                <div class="input_box animation" style="--li:20; --S:3;">
+                    <input type="email" id="correoRegistro" required>
+                    <label for="correoRegistro">Correo Electrónico</label>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="input_box animation" style="--li:21; --S:4;">
+                    <div class="password-container">
+                        <input type="password" id="contraseniaRegistro" required><br>
+                        <label for="contraseniaRegistro">Contraseña</label>
+                        <i class="fa-solid fa-lock"></i>
+                        <button type="button" class="toggle-password" data-target="contraseniaRegistro">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <!-- Barra de fortaleza de contraseña -->
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                        </div>
+                        <div class="strength-text">¿Que tan segura es tu contraseña?</div>
+                    </div>
+
+                </div><br>
+
+                <div class="input_box animation" style="--li:22; --S:5;">
+                    <div class="password-container">
+                        <input type="password" id="confirmarContrasenia" required>
+                        <label for="confirmarContrasenia">Confirmar Contraseña</label>
+                        <i class="fa-solid fa-lock"></i>
+                        <button type="button" class="toggle-password" data-target="confirmarContrasenia">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="mensajeContraseña" class="message"></div>
+                </div><br>
+
+                <div class="select-wrapper animation" style="--li:23; --S:6;">
+                    <select id="genero">
+                        <option value="">Seleccione su género</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <i class="fa-solid fa-venus-mars"></i>
+                </div>
+
+                <div class="select-wrapper animation" style="--li:24; --S:7;">
+                    <select id="pais">
+                        <option value="">Seleccione su país</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Bolivia">Bolivia</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Chile">Chile</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Ecuador">Ecuador</option>
+                        <option value="Paraguay">Paraguay</option>
+                        <option value="Peru">Perú</option>
+                        <option value="Uruguay">Uruguay</option>
+                        <option value="Venezuela">Venezuela</option>
+                    </select>
+                    <i class="fa-solid fa-globe-americas"></i>
+                </div>
+
+                <div class="select-wrapper animation" style="--li:25; --S:8;">
+                    <select id="ciudad" disabled>
+                        <option value="">Seleccione un país primero</option>
+                    </select>
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+                <div class="input_box animation" style="--li:26; --S:9;">
+                    <input type="tel" id="telefono" placeholder="">
+                    <label for="telefono">Teléfono</label>
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <div class="input_box animation" style="--li:27; --S:10;">
+                    <button type="button" id="verificarBtnCorreo" class="btn">Verificar Correo</button>
+                </div>
+
+                <div id="verificacion" class="verification-section">
+                    <p>Ingresa el código de 6 dígitos enviado a su correo</p>
+                    <div class="pin-inputs">
+                        <input type="text" class="pin-input" maxlength="1" data-index="0">
+                        <input type="text" class="pin-input" maxlength="1" data-index="1">
+                        <input type="text" class="pin-input" maxlength="1" data-index="2">
+                        <input type="text" class="pin-input" maxlength="1" data-index="3">
+                        <input type="text" class="pin-input" maxlength="1" data-index="4">
+                        <input type="text" class="pin-input" maxlength="1" data-index="5">
+                    </div>
+                    <button id="confirmarBtnPin" class="btn">Confirmar PIN</button>
+                    <div id="contador"></div>
+                </div>
+
+                <div class="input_box animation" style="--li:28; --S:11;">
+                    <button type="submit" id="registroBtn" class="btn" disabled>Registrarse</button>
+                </div>
+
+                <div class="reg_link animation" style="--li:29;--S:12;">
+                    <p>¿Ya tienes una cuenta? <a href="#" class="signinlink">Inicia Sesion</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="info_content signup">
+            <h2 class="animation" style="--li:17;--S:0;">Formulario de Registro</h2>
+            <p class="animation" style="--li:18;--S:1;">
+                Por favor, llene los campos para completar el registro.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mensaje de requisitos de contraseña -->
+    <div class="password-requirements-sidebar" id="passwordRequirementsSidebar">
+        <div class="requirements-title">La contraseña debe contener:</div>
+        <ul class="requirements-list">
+            <li id="req-length" class="requirement-item">Longitud mínima de 8 caracteres</li>
+            <li id="req-number" class="requirement-item">Al menos un número</li>
+            <li id="req-lower" class="requirement-item">Al menos una letra minúscula</li>
+            <li id="req-upper" class="requirement-item">Al menos una letra mayúscula</li>
+            <li id="req-special" class="requirement-item">Al menos un carácter especial</li>
+        </ul>
+    </div>
+    <!-- Overlay para el sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="/js/script_registro.js"></script>
+    <script src="/js/script_inicioSesion.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+</body>
+
+</html>
