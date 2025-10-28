@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 //Estas rutas se encuentran en el UserController.js
-const { iniciarSesion, registrarUsuario, verificarPin, generarPin, verificarCorreo, verificarLogin2FA, generarQRTwoFA, habilitarTwoFA, confirmarSetupTwoFA, cerrarSesion, obtenerPerfil } = require("../controllers/userController");
+const { iniciarSesion, registrarUsuario, verificarPin, generarPin, verificarCorreo, verificarLogin2FA, generarQRTwoFA, habilitarTwoFA, confirmarSetupTwoFA, cerrarSesion, obtenerPerfil, obtenerQr2FA } = require("../controllers/userController");
 const { solicitarRecuperacion, verificarCodigo, cambiarContrasenia } = require("../controllers/authController");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
 
@@ -18,6 +18,7 @@ router.post("/2fa-confirm", confirmarSetupTwoFA);
 // Opcional (pantalla “Perfil”):
 router.post("/2fa/setup", generarQRTwoFA);
 router.post("/2fa/enable", habilitarTwoFA);
+router.post("/2fa/qr", obtenerQr2FA);
 
 
 

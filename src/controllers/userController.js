@@ -158,7 +158,7 @@ const iniciarSesion = async (req, res) => {
         return pedirVerificacion2FA();
       }
       // Admin sin 2FA habilitado → forzar setup
-      return pedirSetup2FA();
+      //return pedirSetup2FA(); //Funcion para forzar pedir 2FA aunque el usuario este deshabilitado (twofa_enabled 1:habilitado 0:deshabilitado) para 2FA
     }
 
     // --- Política para usuarios NO admin ---
@@ -524,5 +524,42 @@ const obtenerPerfil = async (req, res) => {
   }
 };
 
+const obtenerQr2FA = async (req, res) => {
+  try {
+    const { tempToken } = req.body;
+    if (!tempToken) return res.status(400).json({ mensaje: "Falta tempToken" });
 
-module.exports = { iniciarSesion, registrarUsuario, generarPin, verificarPin, verificarCorreo, verificarLogin2FA, generarQRTwoFA, habilitarTwoFA, confirmarSetupTwoFA, cerrarSesion, obtenerPerfil };
+    let payload;
+    try {
+      payload = jwt.verify(tempToken, process.env.JWT_SECRET);
+    } catch {
+      return res.status(401).json({ mensaje: "Token temporal inválido o expirado" });
+    }
+    if (payload.step !== "2fa" || !payload.userId) {
+      return res.status(401).json({ mensaje: "Token temporal inválido" });
+    }
+
+    // Busca secreto y estado:
+    const twoFA = await User.obtenerTwoFA(payload.userId);
+    if (!twoFA || !twoFA.twofa_secret) {
+      return res.status(400).json({ mensaje: "2FA no inicializado para este usuario" });
+    }
+    if (Number(twoFA.twofa_enabled) === 1) {
+      // Por seguridad, no exponer QR si ya está habilitado
+      return res.status(403).json({ mensaje: "2FA ya está habilitado para este usuario" });
+    }
+
+    // Genera la URL otpauth y el QR de nuevo (no se expone el secreto base32 directamente)
+    const correo = payload.correo || "usuario";
+    const secret = { base32: twoFA.twofa_secret, otpauth_url: `otpauth://totp/TuApp%20(${encodeURIComponent(correo)})?secret=${twoFA.twofa_secret}&issuer=TuApp` };
+    const qrDataURL = await QRCode.toDataURL(secret.otpauth_url);
+
+    res.json({ qr: qrDataURL });
+  } catch (e) {
+    console.error("obtenerQr2FA error:", e);
+    res.status(500).json({ mensaje: "Error interno" });
+  }
+};
+
+
+module.exports = { iniciarSesion, registrarUsuario, generarPin, verificarPin, verificarCorreo, verificarLogin2FA, generarQRTwoFA, habilitarTwoFA, confirmarSetupTwoFA, cerrarSesion, obtenerPerfil, obtenerQr2FA };

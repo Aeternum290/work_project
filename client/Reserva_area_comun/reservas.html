@@ -1,164 +1,251 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="es">
 
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>Reservas - Edificio Aeternum</title>
-  <link href="/css/styles_pagPrincipal.css" rel="stylesheet" />
-  <link href="/css/style_reservas.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <title>Reservas • Residente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/style_reservas.css">
+  <link rel="stylesheet" href="/css/style_carousel.css">
 
 </head>
 
 <body>
-  <header class="navbar">
-    <div class="nav-left">
-      <img alt="Logo del Edificio Aeternum" height="32" src="../img/logo.jpeg" style="border-radius: 8px" width="32" />
-      <strong style="margin-left: 0.5rem">Edificio Aeternum</strong>
+  <div class="cosmos-background">
+    <div class="stars-container"></div>
+  </div>
+  <div class="container-fluid h-100 d-flex flex-column">
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center position-relative">
+      <div class="carousel-container">
+        <div class="carousel" id="memory-carousel">
+          <div class="memory-card" data-memory-id="1">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-content">
+                  <div class="memory-date">Salon de Eventos</div>
+                  <h3>Salon de Eventos</h3>
+                  <!-- --- IMAGEN CARD 1 SECCION START --- -->
+                  <img src="/img/salon.jpg">
+                  <div class="memory-image">
+                    <i class="fa-solid fa-code fa-3x"></i>
+                    <div class="glitch-effect"></div>
+                  </div>
+                  <!-- --- IMAGEN CARD 1 SECCION END --- -->
+                  <p class="memory-preview">
+                  </p>
+                  <div class="card-glow"></div>
+                </div>
+              </div>
+              <div class="card-back">
+                <div class="card-content">
+                  <h3>Precio: 800 Bs</h3>
+                  <p>
+                    Salon para eventos festivos, reuniones con un amplio lugar
+                  </p>
+                  <div class="memory-coordinates">
+                    <span><i class="fa-solid fa-location-dot"></i></span>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="memory-card" data-memory-id="2">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-content">
+                  <div class="memory-date">El Refugio</div>
+                  <h3>El Refugio</h3>
+                  <!-- --- IMAGEN CARD 2 SECCION START --- -->
+                  <img src="/img/lectura.jpg">
+                  <div class="memory-image">
+                    <i class="fa-solid fa-bug fa-3x"></i>
+                    <div class="glitch-effect"></div>
+                  </div>
+                  <!-- --- IMAGEN CARD 2 SECCION END --- -->
+                  <p class="memory-preview">
+
+                  </p>
+                  <div class="card-glow"></div>
+                </div>
+              </div>
+              <div class="card-back">
+                <div class="card-content">
+                  <h3>Precio: 20 Bs</h3>
+                  <p>
+                    Un espacio tranquilo para la lectura, el estudio o simplemente para relajarse.
+                    Cuenta con una selección de libros, cómodos sillones y un ambiente sereno
+                  </p>
+                  <div class="memory-coordinates">
+                    <span><i class="fa-solid fa-location-dot"></i></span>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="memory-card" data-memory-id="3">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-content">
+                  <div class="memory-date">Terraza Privada</div>
+                  <h3>Terraza Privada</h3>
+                  <!-- --- IMAGEN CARD 3 SECCION START --- -->
+                  <img src="/img/terraza.jpg">
+                  <div class="memory-image">
+                    <i class="fa-solid fa-book-open fa-3x"></i>
+                    <div class="glitch-effect"></div>
+                  </div>
+                  <!-- --- IMAGEN CARD 3 SECCION END --- -->
+                  <p class="memory-preview">
+
+                  </p>
+                  <div class="card-glow"></div>
+                </div>
+              </div>
+              <div class="card-back">
+                <div class="card-content">
+                  <h3>Precio: 200 Bs</h3>
+                  <p>
+                    Disfruta de impresionantes vistas y un ambiente relajante en nuestra terraza.
+                    Perfecta para barbacoas, cócteles al atardecer y momentos de ocio al aire libre.
+                    Incluye mobiliario de jardín y zona de parrilla
+                  </p>
+                  <div class="memory-coordinates">
+                    <span><i class="fa-solid fa-location-dot"></i></span>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="memory-card" data-memory-id="4">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-content">
+                  <div class="memory-date">Cancha Deportiva</div>
+                  <h3>Cancha Deportiva</h3>
+                  <!-- --- IMAGEN CARD 4 SECCION START --- -->
+                  <img src="/img/cancha.jpg">
+                  <div class="memory-image">
+                    <i class="fa-solid fa-atom fa-3x"></i>
+                    <div class="glitch-effect"></div>
+                  </div>
+                  <!-- --- IMAGEN CARD 4 SECCION END --- -->
+                  <p class="memory-preview">
+
+                  </p>
+                  <div class="card-glow"></div>
+                </div>
+              </div>
+              <div class="card-back">
+                <div class="card-content">
+                  <h3>Precio: 150 Bs</h3>
+                  <p>
+                    Cancha de Tenis para divertirse entre amigos. Cuenta con todo lo necesario para
+                    empezar a jugar y gradas para espectadores
+                  </p>
+                  <div class="memory-coordinates">
+                    <span><i class="fa-solid fa-location-dot"></i></span>
+                    <span class="time-stamp"><i class="fa-regular fa-clock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button id="prev-btn" class="control-btn" style="display: none;">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="next-btn" class="control-btn" style="display: none;">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+  <!--FORMULARIO PARA RESERVA DE AREAS COMUNES-->
+  <div class="container grid">
+    <div class="card">
+      <h1>Reservar área común</h1>
+      <p class="badge">RESIDENTE</p>
+      <div class="grid grid-3 mt16">
+        <div>
+          <label>Área</label>
+          <select id="areaSelect"></select>
+        </div>
+        <div>
+          <label>Fecha</label>
+          <input type="date" id="fecha">
+        </div>
+        <div>
+          <label>Hora de inicio</label>
+          <input type="time" id="hora">
+        </div>
+        <div>
+          <label>Duración (min)</label>
+          <input type="number" id="duracion" min="30" step="15" value="60">
+        </div>
+        <div>
+          <label>N° asistentes</label>
+          <input type="number" id="asistentes" min="1" value="1">
+        </div>
+        <div>
+          <label>Teléfono de referencia</label>
+          <input type="text" id="telefono" placeholder="+591 ...">
+        </div>
+      </div>
+      <div class="mt12">
+        <label>Notas (opcional)</label>
+        <textarea id="notas" rows="2" placeholder="Detalles relevantes..."></textarea>
+      </div>
+      <div class="row mt16">
+        <button id="btnReservar">Reservar</button>
+        <div class="right cal-legend">
+          <span><i class="swatch s1"></i>Reservado</span>
+          <span><i class="swatch s2"></i>Bloqueado</span>
+        </div>
+      </div>
     </div>
-    <nav class="nav-right no-print">
-      <a class="btn-ghost" href="/dashboard" style="padding: 0.5rem 0.8rem; border-radius: 10px">Volver al
-        panel</a>
-    </nav>
-  </header>
-  <main class="container">
-    <p class="breadcrumb muted">
-      Panel   /   <a href="reservas.html">Reservas de áreas comunes</a>
-    </p>
-    <section class="grid grid-2">
-      <div class="card">
-        <h2>Crear reserva</h2>
-        <p class="muted">
-          Completa el formulario para reservar un área común. Las reglas de
-          aforo y horarios se validan automáticamente.
-        </p>
-        <form id="reservaForm">
-          <div class="form-row">
-            <div>
-              <label for="area">Área</label>
-              <select id="area" required="">
-                <option value="">Selecciona...</option>
-                <option value="salon">
-                  Salón de eventos (aforo máx. 60)
-                </option>
-                <option value="bbq">Área de BBQ (aforo máx. 20)</option>
-                <option value="reuniones">
-                  Sala de reuniones (aforo máx. 12)
-                </option>
-                <option value="cancha">
-                  Cancha multiuso (aforo máx. 10)
-                </option>
-              </select>
-            </div>
-            <div>
-              <label for="fecha">Fecha</label>
-              <input id="fecha" required="" type="date" />
-            </div>
-          </div>
-          <div class="form-row-3 form-row" style="margin-top: 0.5rem">
-            <div>
-              <label for="inicio">Hora de inicio</label>
-              <select id="inicio" required=""></select>
-            </div>
-            <div>
-              <label for="duracion">Duración</label>
-              <select id="duracion" required="">
-                <option value="1">1 hora</option>
-                <option value="2">2 horas</option>
-                <option value="3">3 horas</option>
-                <option value="4">4 horas</option>
-                <option value="5">5 horas</option>
-                <option value="6">6 horas</option>
-              </select>
-            </div>
-            <div>
-              <label for="asistentes">N.º asistentes</label>
-              <input id="asistentes" min="1" placeholder="Ej. 10" required="" step="1" type="number" />
-            </div>
-          </div>
-          <div class="form-row" style="margin-top: 0.5rem">
-            <div>
-              <label for="departamento">Departamento</label>
-              <input id="departamento" placeholder="Ej. Dpto 7B" required="" />
-            </div>
-            <div>
-              <label for="responsable">Responsable</label>
-              <input id="responsable" placeholder="Nombre y apellido" required="" />
-            </div>
-          </div>
-          <div class="form-row" style="margin-top: 0.5rem">
-            <div>
-              <label for="telefono">Teléfono</label>
-              <input id="telefono" inputmode="tel" placeholder="Ej. 78900000" required="" type="tel" />
-            </div>
-            <div>
-              <label for="notas">Notas (opcional)</label>
-              <input id="notas" placeholder="Observaciones, requerimientos, etc." />
-            </div>
-          </div>
-          <div class="no-print" style="margin-top: 1rem; display: flex; gap: 0.75rem">
-            <button class="btn" type="submit">Reservar</button>
-            <button class="btn-ghost" id="limpiar" type="button">
-              Limpiar
-            </button>
-          </div>
-          <p class="muted" id="msg" style="margin-top: 0.75rem"></p>
-        </form>
-      </div>
-      <div class="card">
-        <h2>Reglas y horarios</h2>
-        <ul class="muted">
-          <li>Horario permitido: <strong>06:00–22:00</strong>.</li>
-          <li>Evitar ruido alto después de las 21:00.</li>
-          <li>El aforo depende del área seleccionada.</li>
-          <li>No se permiten reservas superpuestas para el mismo espacio.</li>
-        </ul>
-        <div style="margin-top: 1rem">
-          <div class="grid grid-3">
-            <div class="card">
-              <strong>Salón</strong><br /><span class="muted">Máx. 60</span>
-            </div>
-            <div class="card">
-              <strong>BBQ</strong><br /><span class="muted">Máx. 20</span>
-            </div>
-            <div class="card">
-              <strong>Reuniones</strong><br /><span class="muted">Máx. 12</span>
-            </div>
+    <div class="card">
+      <h2>Disponibilidad (calendario)</h2>
+      <div class="calendar">
+        <div class="cal-header">
+          <button class="ghost" id="prevMes">◀</button>
+          <div id="mesLabel" class="badge"></div>
+          <button class="ghost" id="nextMes">▶</button>
+          <div class="right">
+            <button class="ghost" id="refreshCal">Actualizar</button>
           </div>
         </div>
+        <div id="calHead" class="cal-head-grid"></div>
+        <div id="calGrid" class="cal-grid"></div>
       </div>
-    </section>
-    <section class="card" style="margin-top: 1rem">
-      <div style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-          ">
-        <h2>Reservas registradas</h2>
-        <div class="no-print" style="display: flex; gap: 0.5rem">
-          <button class="btn-ghost" id="exportar">Exportar JSON</button>
-          <button class="btn-ghost" onclick="window.print()">Imprimir</button>
-        </div>
-      </div>
-      <table id="tabla">
+    </div>
+    <div class="card">
+      <h2>Mi historial de reservas</h2>
+      <table class="table" id="tablaHist">
         <thead>
           <tr>
             <th>Área</th>
-            <th>Fecha</th>
             <th>Inicio</th>
             <th>Fin</th>
-            <th>Asistentes</th>
-            <th>Depto</th>
             <th>Estado</th>
-            <th class="no-print">Acciones</th>
+            <th></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
-    </section>
-  </main>
+    </div>
+  </div>
+  <div class="modal-backdrop"></div>
+  <div class="toast"></div>
+
+  <script src="/js/common.js"></script>
   <script src="/js/script_reservas.js"></script>
+  <script src="/js/carousel.js"></script>
 </body>
 
 </html>

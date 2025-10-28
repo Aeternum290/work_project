@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mi Consumo - Residente</title>
+    <link rel="stylesheet" href="/css/rc_common.css">
+</head>
+
+<body class="rc rc--residente">
+    <!-- Header superior -->
+    <header class="rc-header">
+        <div class="rc-header__left">
+            <img src="/img/logo.jpeg" alt="Logo" class="rc-logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="rc-header__center">
+            <h1 class="rc-title">Mi Consumo - Departamento <span id="rc-depto-num">[N°]</span></h1>
+        </div>
+        <div class="rc-header__right">
+            <button class="rc-icon-btn" id="rc-bell" aria-label="Alertas">
+                <span class="bell">🔔</span>
+                <span class="badge" id="rc-bell-count">0</span>
+            </button>
+            <div class="rc-user">
+                <span id="rc-username">Residente</span>
+                <button id="rc-logout" class="rc-btn rc-btn--ghost">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección: Métricas en tiempo real -->
+    <section class="rc-section">
+        <div class="rc-cards" id="rc-realtime-cards">
+            <!-- Tarjetas generadas por JS -->
+            <!-- Plantilla:
+      <article class="rc-card rc-card--metric" data-servicio="agua">
+        <div class="rc-card__icon">💧</div>
+        <div class="rc-card__value">5.2 <small>m³</small></div>
+        <div class="rc-card__meta">
+          <span class="muted">por hora</span>
+          <span class="muted">•</span>
+          <span class="muted">Actualizado hace 12 s</span>
+        </div>
+        <div class="rc-card__spark"><svg></svg></div>
+      </article>
+      -->
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="rc-section rc-filters">
+        <div class="rc-filter-group">
+            <label for="rc-servicio">Servicio</label>
+            <select id="rc-servicio">
+                <option value="todos">Todos</option>
+                <option value="agua">Agua</option>
+                <option value="luz">Luz</option>
+                <option value="gas">Gas</option>
+            </select>
+        </div>
+        <div class="rc-filter-group">
+            <label for="rc-rango">Rango</label>
+            <select id="rc-rango">
+                <option value="hoy">Hoy</option>
+                <option value="semana">Última semana</option>
+                <option value="mes">Último mes</option>
+            </select>
+        </div>
+        <button id="rc-refresh" class="rc-btn">Actualizar</button>
+    </section>
+
+    <!-- Gráfico principal -->
+    <section class="rc-section">
+        <div class="rc-panel">
+            <div class="rc-panel__header">
+                <h2>Consumo vs Promedios</h2>
+                <div class="rc-legend" id="rc-legend">
+                    <!-- JS crea toggles para series -->
+                </div>
+            </div>
+            <canvas id="rc-main-chart" height="280" class="rc-chart"></canvas>
+            <div class="rc-chart__tooltip" id="rc-chart-tooltip" hidden></div>
+        </div>
+    </section>
+
+    <!-- Panel de Alertas Personales (colapsable) -->
+    <section class="rc-section">
+        <details id="rc-alerts" class="rc-alerts">
+            <summary>
+                <span class="warn-ico">⚠️</span>
+                <span>Alertas personales</span>
+                <span class="pill" id="rc-alerts-count">0</span>
+            </summary>
+            <div id="rc-alerts-list" class="rc-alerts__list">
+                <!-- Lista de alertas -->
+            </div>
+        </details>
+    </section>
+
+    <!-- Comparativa de Eficiencia -->
+    <section class="rc-section">
+        <div class="rc-panel rc-eff">
+            <div class="rc-eff__left">
+                <div class="semaforo">
+                    <span class="dot" id="dot-green"></span>
+                    <span class="dot" id="dot-yellow"></span>
+                    <span class="dot" id="dot-red"></span>
+                </div>
+                <div>
+                    <div class="rc-eff__status">Estado: <strong id="rc-eff-status">—</strong></div>
+                    <div class="muted">Comparado con el promedio del edificio</div>
+                </div>
+            </div>
+            <div class="rc-eff__right">
+                <div class="rc-eff__pct"><span id="rc-eff-pct">0%</span> respecto al edificio</div>
+                <div class="rc-eff__tip" id="rc-eff-tip">Tip: —</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="rc-footer">
+        <div>Administración: admin@edificio.com • +591 700-00000</div>
+        <div class="muted">Última actualización del sistema: <span id="rc-last-update">—</span></div>
+    </footer>
+
+    <!-- Toasts -->
+    <div id="rc-toasts" class="rc-toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/rc_utils.js"></script>
+    <script type="module" src="/js/rc_residente.js"></script>
+</body>
+
+</html>

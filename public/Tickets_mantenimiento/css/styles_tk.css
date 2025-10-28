@@ -1,0 +1,404 @@
+/* === Modo mixto con Bootstrap: fondo oscuro + cards glass === */
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --txt: #e5e7eb;
+  --primary: #22d3ee;
+  --danger: #ef4444;
+  --ok: #10b981;
+  --border: #1f2937;
+  --chip: #0b1220;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --green: #10b981;
+  --blue: #3b82f6;
+}
+
+html,
+body {
+  margin: 0;
+  color: var(--txt);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+}
+
+.bg-dashboard {
+  background: radial-gradient(1200px 600px at 10% -10%, #1b2540 0%, rgba(27, 37, 64, 0) 60%), #0f172a;
+}
+
+/* Topbar con blur */
+.topbar-blur {
+  background: rgba(15, 23, 42, .78);
+  backdrop-filter: blur(10px);
+}
+
+/* Texto con gradiente sutil */
+.text-gradient {
+  background: linear-gradient(90deg, #93c5fd, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cards glass oscuras con sombras suaves */
+.card.shadow-soft {
+  background: rgba(17, 24, 39, .85);
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .03);
+  border-radius: 16px;
+}
+
+/* Mesas negras elegantes */
+.table-dark {
+  --bs-table-bg: #0b1220;
+  --bs-table-striped-bg: #0e1628;
+  --bs-table-hover-bg: #121c31;
+  color: #dbeafe;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #0b1220;
+  border-bottom: 1px solid #1f2937;
+}
+
+.table-section-sticky {}
+
+/* Inputs coherentes */
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-color: #263142;
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #7c8aa3;
+}
+
+/* Badges y estados */
+.badge.s-abierto {
+  border: 1px solid var(--yellow);
+  color: #fde68a;
+  background: transparent;
+}
+
+.badge.s-en_progreso {
+  border: 1px solid var(--blue);
+  color: #bfdbfe;
+  background: transparent;
+}
+
+.badge.s-cerrado {
+  border: 1px solid var(--green);
+  color: #bbf7d0;
+  background: transparent;
+}
+
+.badge.u-baja {
+  border: 1px solid #16a34a;
+  color: #bbf7d0;
+  background: transparent;
+}
+
+.badge.u-media {
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  background: transparent;
+}
+
+.badge.u-alta {
+  border: 1px solid #ef4444;
+  color: #fecaca;
+  background: transparent;
+}
+
+.badge.u-critica {
+  border: 1px solid #ef4444;
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+/* Uploader y previews */
+.uploader {
+  border: 1.5px dashed #2b3a55;
+  border-radius: 12px;
+  min-height: 110px;
+  background: #0b1220;
+}
+
+.preview {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.preview .ph,
+.preview img {
+  width: 96px;
+  height: 96px;
+  border-radius: .6rem;
+  object-fit: cover;
+  border: 1px solid #263142;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 2px solid #223049;
+  padding-left: 1rem;
+}
+
+.timeline .item {
+  position: relative;
+  margin: .6rem 0;
+}
+
+.timeline .item::before {
+  content: '';
+  position: absolute;
+  left: -1.2rem;
+  top: .2rem;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Utilidades */
+.small {
+  font-size: .92rem;
+}
+
+.text-secondary-emphasis {
+  color: #b6c2d0 !important;
+}
+
+/* Botones con colores vibrantes */
+.btn-primary {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #05252c;
+}
+
+.btn-outline-secondary {
+  border-color: #324055;
+  color: #d2d9e6;
+}
+
+.btn-outline-warning {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.btn-success {
+  background: #10b981;
+  border-color: #10b981;
+  color: #042118;
+}
+
+/* Overlay Loader */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, .55);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 1080;
+}
+
+.loader-box {
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.text-light-50 {
+  color: rgba(255, 255, 255, .75);
+}
+
+/* Scrollbar sutil */
+*::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #213049;
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+
+/* Previews con nombre de archivo */
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: .5rem;
+}
+
+.preview-item {
+  margin: 0;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: .5rem;
+  overflow: hidden;
+}
+
+.preview-item {
+  position: relative;
+}
+
+.preview-item .btn-danger {
+  --bs-btn-padding-y: .15rem;
+  --bs-btn-padding-x: .35rem;
+  --bs-btn-font-size: .75rem;
+  opacity: .9;
+}
+
+.preview-item .btn-danger:hover {
+  opacity: 1;
+}
+
+
+.preview-item img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-caption {
+  font-size: .75rem;
+  padding: .25rem .35rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .02);
+}
+
+/* === CORRECCIÓN DE LEGIBILIDAD EN MODO OSCURO === */
+
+/* Textos secundarios (gris claro -> blanco suave) */
+.text-secondary,
+.text-secondary-emphasis,
+.text-body-secondary,
+.text-muted {
+  color: #f0f0f0 !important;
+}
+
+/* Textos generales sobre fondo oscuro */
+.text-body,
+.text-dark,
+.text-secondary-emphasis,
+small,
+dl,
+dd,
+dt {
+  color: #ffffff !important;
+}
+
+/* Bordes y separadores más suaves */
+.border-dark-subtle,
+hr {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Ajustar color dentro de cards con fondo oscuro */
+.card,
+.card-body,
+.table-dark {
+  color: #fff !important;
+}
+
+/* Enlaces: azul más visible sobre fondo oscuro */
+a,
+a:hover {
+  color: #4adede !important;
+  text-decoration: none;
+}
+
+/* Label y captions (como “Urgencia”, “Creado”, etc.) */
+.form-label,
+.preview-caption,
+h4.h6,
+h3.h6,
+small.text-secondary-emphasis {
+  color: #f5f5f5 !important;
+}
+
+/* Cards dentro de secciones oscuras */
+.card {
+  background-color: #111827 !important;
+  /* tono oscuro */
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+/* Card body con sombra suave */
+.card-body {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+
+/* Encabezados y labels */
+.card-body h3,
+.card-body h4,
+.card-body label,
+.card-body .form-label {
+  color: #ffffff !important;
+}
+
+/* Inputs y selects dentro de cards oscuras */
+.form-control,
+.form-select,
+.textarea,
+.input,
+.select {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #4ADEDE !important;
+  /* turquesa del tema */
+  box-shadow: 0 0 0 0.2rem rgba(74, 222, 222, 0.25) !important;
+}
+
+/* Botones secundarios sobre fondo oscuro */
+.btn-outline-secondary,
+.btn-outline-light {
+  color: #e5e7eb !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* Separadores dentro de cards */
+.card hr {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+
+/* Mantener compatibilidad con las clases existentes de tu JS */
+.input {}
+
+.select {}
+
+.textarea {}

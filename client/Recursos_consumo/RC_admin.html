@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Panel de Control - Recursos y Consumo</title>
+    <link rel="stylesheet" href="/css/rc_common.css">
+</head>
+
+<body class="rc rc--admin">
+    <!-- Header con navegación -->
+    <header class="rc-header rc-header--admin">
+        <div class="rc-header__left">
+            <h1>Panel de Control</h1>
+        </div>
+        <nav class="rc-nav">
+            <button class="rc-nav__item is-active" data-view="dashboard">Dashboard</button>
+            <button class="rc-nav__item" data-view="alertas">Alertas</button>
+            <button class="rc-nav__item" data-view="reportes">Reportes</button>
+            <button class="rc-nav__item" data-view="config">Configuración</button>
+        </nav>
+        <div class="rc-header__right">
+            <button class="rc-icon-btn" id="rc-bell-admin" aria-label="Notificaciones">
+                <span class="bell">🔔</span>
+                <span class="badge" id="rc-bell-admin-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Vistas SPA (sin recarga) -->
+    <main>
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view is-active">
+            <!-- KPIs -->
+            <div class="rc-kpis" id="rc-kpis">
+                <!-- tarjetas métricas -->
+            </div>
+
+            <!-- Mapa de calor -->
+            <div class="rc-section">
+                <div class="rc-panel">
+                    <div class="rc-panel__header">
+                        <h2>Mapa de calor del edificio</h2>
+                        <div class="muted">Click para ver detalle del departamento</div>
+                    </div>
+                    <div id="rc-heatmap" class="rc-heatmap"></div>
+                </div>
+            </div>
+
+            <!-- Tabla en tiempo real -->
+            <div class="rc-section">
+                <div class="rc-panel">
+                    <div class="rc-panel__header">
+                        <h2>Consumos en tiempo real</h2>
+                        <div class="rc-table-controls">
+                            <label>Orden:
+                                <select id="rc-table-sort">
+                                    <option value="consumo_desc">Más consumo</option>
+                                </select>
+                            </label>
+                            <label>Página:
+                                <input id="rc-table-page" type="number" min="1" value="1">
+                            </label>
+                            <label>Tamaño:
+                                <select id="rc-table-size">
+                                    <option>10</option>
+                                    <option selected>20</option>
+                                    <option>50</option>
+                                </select>
+                            </label>
+                            <button id="rc-table-refresh" class="rc-btn">Actualizar</button>
+                        </div>
+                    </div>
+                    <div class="rc-table-wrap">
+                        <table class="rc-table" id="rc-table">
+                            <thead>
+                                <tr>
+                                    <th>Depto</th>
+                                    <th>Agua</th>
+                                    <th>Luz</th>
+                                    <th>Gas</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- JS rellena --></tbody>
+                        </table>
+                    </div>
+                    <div class="rc-pagination" id="rc-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALERTAS -->
+        <section id="view-alertas" class="view">
+            <div class="rc-section">
+                <div class="rc-tabs">
+                    <button class="rc-tab is-active" data-tipo="todas">Todas</button>
+                    <button class="rc-tab" data-tipo="criticas">Críticas</button>
+                    <button class="rc-tab" data-tipo="advertencias">Advertencias</button>
+                </div>
+                <div id="rc-admin-alerts" class="rc-alerts__list rc-alerts__list--admin"></div>
+            </div>
+        </section>
+
+        <!-- REPORTES -->
+        <section id="view-reportes" class="view">
+            <div class="rc-section rc-filters">
+                <div>
+                    <label>Servicio</label>
+                    <select id="rep-servicio">
+                        <option value="todos">Todos</option>
+                        <option value="agua">Agua</option>
+                        <option value="luz">Luz</option>
+                        <option value="gas">Gas</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Rango</label>
+                    <select id="rep-rango">
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Última semana</option>
+                        <option value="mes">Último mes</option>
+                    </select>
+                </div>
+                <button id="rep-refresh" class="rc-btn">Actualizar</button>
+                <button id="rep-export-json" class="rc-btn rc-btn--ghost">Exportar JSON</button>
+                <button id="rep-export-csv" class="rc-btn rc-btn--ghost">Exportar CSV</button>
+            </div>
+
+            <div class="rc-panel">
+                <div class="rc-panel__header">
+                    <h2>Tendencias del edificio</h2>
+                    <div class="rc-legend" id="rc-legend-admin"></div>
+                </div>
+                <canvas id="rc-main-chart-admin" height="280" class="rc-chart"></canvas>
+                <div class="rc-chart__tooltip" id="rc-chart-tooltip-admin" hidden></div>
+            </div>
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section id="view-config" class="view">
+            <div class="rc-section">
+                <div class="rc-panel">
+                    <div class="rc-panel__header">
+                        <h2>Umbrales de alerta</h2>
+                    </div>
+                    <div id="rc-umbrales" class="rc-umbrales">
+                        <!-- Lista dinámica -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal detalle departamento -->
+    <dialog id="rc-modal-depto">
+        <form method="dialog" class="rc-modal">
+            <header>
+                <h3>Detalle del Departamento <span id="mdl-depto-num">—</span></h3>
+                <button value="close" class="rc-icon-btn" aria-label="Cerrar">✖</button>
+            </header>
+            <section class="rc-modal__body">
+                <div class="muted">Historial, gráficos individuales y alertas (placeholder ligera, se alimenta con
+                    endpoints de residente filtrados por número).</div>
+                <div id="mdl-body"></div>
+            </section>
+            <footer>
+                <button class="rc-btn" value="close">Cerrar</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- Toasts -->
+    <div id="rc-toasts" class="rc-toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/js/rc_utils.js"></script>
+    <script type="module" src="/js/rc_admin.js"></script>
+</body>
+
+</html>

@@ -1,52 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8">
+  <title>Facturas • Residente</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Facturas - Edificio Aeternum</title>
-  <link rel="stylesheet" href="/css/styles_pagPrincipal.css" />
+  <link rel="stylesheet" href="/css/style_reservas.css">
 </head>
 
 <body>
-  <div class="content" style="max-width: 900px; margin: auto; padding: 28px">
+  <div class="container grid">
     <div class="card">
-      <div class="card-body">
-        <h3 class="card-title">Mis Facturas</h3>
-        <p class="card-sub">
-          Consulta el historial de facturación y descárgalas en PDF.
-        </p>
-
-        <div class="list" style="margin-top: 16px">
-          <div class="row">
-            <div>Factura #A-1043 • Administración Ago</div>
-            <div style="display: flex; gap: 10px; align-items: center">
-              <span class="status due">Pendiente</span>
-              <a class="btn secondary" href="#">Descargar</a>
-            </div>
-          </div>
-          <div class="row">
-            <div>Factura #A-1032 • Administración Jul</div>
-            <div style="display: flex; gap: 10px; align-items: center">
-              <span class="status paid">Pagado</span>
-              <a class="btn secondary" href="#">Descargar</a>
-            </div>
-          </div>
-          <div class="row">
-            <div>Reserva Salón • 12/08</div>
-            <div style="display: flex; gap: 10px; align-items: center">
-              <span class="status paid">Pagado</span>
-              <a class="btn secondary" href="#">Recibo</a>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top: 20px">
-          <a class="btn secondary" href="/dashboard">⬅️ Volver al inicio</a>
-        </div>
-      </div>
+      <h1>Mis Facturas</h1>
+      <p class="badge">RESIDENTE</p>
+      <table class="table" id="tablaFacturas">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Área</th>
+            <th>Rango</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
   </div>
+
+  <div class="modal-backdrop"></div>
+  <div class="toast"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/script_facturas.js"></script>
 </body>
 
 </html>

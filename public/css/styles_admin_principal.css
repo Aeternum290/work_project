@@ -342,6 +342,27 @@ body {
     background: #a8a8a8;
 }
 
+/* Usuarios CRUD extras */
+.badge-status {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.btn-icon i {
+    pointer-events: none;
+}
+
+
 /*Para COMUNICACION INTERNA*/
 /* ---- Comunicación Interna (iframe) ---- */
 #ciFrame {
@@ -354,6 +375,48 @@ body {
 
 @media (max-width: 768px) {
     #ciFrame {
+        height: calc(100vh - 140px);
+    }
+}
+
+#raFrame {
+    display: block;
+    width: 100%;
+    border: 0;
+    /* Altura dinámica: se recalcula por JS para cubrir la ventana menos navbar/márgenes */
+    height: calc(100vh - 180px);
+}
+
+@media (max-width: 768px) {
+    #raFrame {
+        height: calc(100vh - 140px);
+    }
+}
+
+#tkFrame {
+    display: block;
+    width: 100%;
+    border: 0;
+    /* Altura dinámica: se recalcula por JS para cubrir la ventana menos navbar/márgenes */
+    height: calc(100vh - 180px);
+}
+
+@media (max-width: 768px) {
+    #tkFrame {
+        height: calc(100vh - 140px);
+    }
+}
+
+#rcFrame {
+    display: block;
+    width: 100%;
+    border: 0;
+    /* Altura dinámica: se recalcula por JS para cubrir la ventana menos navbar/márgenes */
+    height: calc(100vh - 180px);
+}
+
+@media (max-width: 768px) {
+    #rcFrame {
         height: calc(100vh - 140px);
     }
 }

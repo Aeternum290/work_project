@@ -15,13 +15,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             credentials: "include",
             });
             if(confirm('¿Seguro que quiere cerrar sesion?', res.ok));
-            if (res.ok) {
-            // Redirigir al login
-            window.location.href = "/";
-            } else {
-            console.error("Error al cerrar sesión");
-            alert("No se pudo cerrar la sesión.");
-            }
+                if (res.ok) {
+                    // Redirigir al login
+                    window.location.href = "/";
+                } else {
+                    console.error("Error al cerrar sesión");
+                    alert("No se pudo cerrar la sesión.");
+                }
         } catch (err) {
             console.error("Error en logout:", err);
             alert("Error al cerrar sesión.");
@@ -37,8 +37,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Actualiza el nombre en el header
         const nameDiv = document.querySelector(".user-info .name");
-        if (nameDiv) {
-        nameDiv.textContent = `Hola, ${data.nombre} ${data.apellido} ${data.correo}`;
+        const correoDiv = document.querySelector(".user-info .userCorreo");
+        if (nameDiv && correoDiv) {
+            nameDiv.textContent = `Bienvenido, ${data.nombre} ${data.apellido}`;
+            correoDiv.textContent = `${data.correo}`;
         }
 
         // (Opcional) cambia el avatar inicial

@@ -306,7 +306,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           mostrarMensaje(resultado.mensaje);
           // Redirigir al usuario a la página de inicio de sesión o dashboard
           setTimeout(() => {
-            window.location.href = "index.html"; // O la página que corresponda
+            window.location.href = "/"; // O la página que corresponda
           }, 2000);
         } else {
           mostrarMensaje(

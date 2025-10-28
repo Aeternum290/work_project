@@ -1,115 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8">
+  <title>Pagar • Residente</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pagos - Edificio Aeternum</title>
-  <link rel="stylesheet" href="/css/styles_pagPrincipal.css" />
+  <link rel="stylesheet" href="/css/style_reservas.css">
 </head>
 
 <body>
-  <div class="content" style="max-width: 1100px; margin: auto; padding: 28px">
+  <div class="container grid">
     <div class="card">
-      <div class="card-body">
-        <h2 class="card-title">Realizar Pago</h>
-          <p class="card-sub">
-            Introduce los datos de tu tarjeta. La vista previa refleja lo que
-            escribes.
-          </p>
+      <h1>Pagar factura</h1>
+      <p class="badge">RESIDENTE</p>
+      <div class="grid grid-2">
+        <div>
+          <label>Factura</label>
+          <select id="factSelect"></select>
+        </div>
+        <div>
+          <label>Monto</label>
+          <input id="factMonto" disabled>
+        </div>
+      </div>
 
-          <!-- === BLOQUE DE PAGO CON TARJETA (encapsulado) === -->
-          <div class="payment">
-            <div class="main-container flex-c">
-              <div class="content-box">
-                <!-- Vista previa (tarjeta con flip) -->
-                <div class="preview">
-                  <div class="card" id="pay-card">
-                    <!-- Frente -->
-                    <div class="front">
-                      <div class="title">BANK</div>
-
-                      <div id="chip">
-                        <span></span><span></span><span></span><span></span><span></span>
-                      </div>
-
-                      <div class="card-number">0000 0000 0000 0000</div>
-                      <div class="validity-box">
-                        <span>VALID</span>
-                        <span>THRU</span>
-                        <span class="card-validity">00/00</span>
-                      </div>
-                      <div class="card-name">NAME SURNAME</div>
-
-                      <div class="logo">CARD</div>
-                    </div>
-
-                    <!-- Dorso -->
-                    <div class="back">
-                      <div class="top-text">
-                        Úsese conforme a los términos y condiciones del emisor.
-                      </div>
-                      <div class="strip"></div>
-
-                      <div class="box flex-c" style="justify-content: space-between; padding: 0 6px">
-                        <div class="signature"></div>
-                        <div class="card-cvv">000</div>
-                      </div>
-
-                      <div class="text">
-                        <div>
-                          En caso de pérdida comuníquese con su entidad
-                          financiera.
-                        </div>
-                        <div>Este es un diseño ilustrativo.</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Formulario -->
-                <div class="form-container">
-                  <form onsubmit="event.preventDefault(); alert('Pago enviado (Simulacion)');">
-                    <section>
-                      <div class="field" style="flex: 1">
-                        <label for="number">Número de tarjeta</label>
-                        <input id="number" type="text" maxlength="19" placeholder="0000 0000 0000 0000"
-                          oninput="UpdateAccountNumber(this)" autocomplete="cc-number" required />
-                      </div>
-                    </section>
-
-                    <section>
-                      <div class="field" style="flex: 1">
-                        <label for="name">Titular</label>
-                        <input id="name" type="text" placeholder="NAME SURNAME" oninput="updateCardHolder(this)"
-                          autocomplete="cc-name" required />
-                      </div>
-                    </section>
-
-                    <section>
-                      <div class="field" style="flex: 1">
-                        <label for="validity">Vencimiento (MM/AA)</label>
-                        <input id="validity" type="text" maxlength="5" placeholder="MM/AA"
-                          oninput="updateValidity(this)" autocomplete="cc-exp" required />
-                      </div>
-                      <div class="field" style="flex: 1">
-                        <label for="cvv">CVV</label>
-                        <input id="cvv" type="password" maxlength="4" placeholder="***" oninput="updateCardCvv(this)"
-                          autocomplete="cc-csc" required />
-                      </div>
-                    </section>
-
-                    <button type="submit" class="btn">Confirmar Pago</button>
-                    <a class="btn secondary" href="/dashboard">⬅️ Volver al inicio</a>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- === /BLOQUE DE PAGO === -->
+      <hr />
+      <h2>Tarjeta (simulado)</h2>
+      <div class="grid grid-2">
+        <div><label>Número</label><input id="cc-num" placeholder="4111111111111111"></div>
+        <div><label>Vencimiento</label><input id="cc-exp" placeholder="MM/AA"></div>
+        <div><label>CVV</label><input id="cc-cvv" placeholder="123"></div>
+        <div><label>Titular</label><input id="cc-name" placeholder="Nombre"></div>
+      </div>
+      <div class="row mt16">
+        <button id="btnPay" class="ok">Pagar</button>
+        <button id="btnRefund" class="warn right">Cancelar reserva y pedir devolución</button>
       </div>
     </div>
   </div>
+
+  <div class="toast"></div>
+  <script src="/js/common.js"></script>
   <script src="/js/script_pagar.js"></script>
 </body>
 

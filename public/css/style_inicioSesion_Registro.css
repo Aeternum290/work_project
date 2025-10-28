@@ -907,3 +907,66 @@ select:focus~i {
   border-radius: 6px;
   margin: 8px 0 12px;
 }
+
+/* ===== Modal QR 2FA ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 10000;
+}
+
+.modal.open {
+  display: block;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+}
+
+.modal__dialog {
+  position: relative;
+  width: min(520px, 92vw);
+  margin: 8vh auto;
+  background: #25252b;
+  border: 2px solid #0F52BA;
+  box-shadow: 0 0 25px #0F52BA;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.modal__close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal__body {
+  padding: 16px;
+}
+
+#qrModalImg {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: #111;
+}
+
+.modal__msg {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: .9;
+}

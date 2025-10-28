@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reservas • Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/style_reservas.css">
+</head>
+
+<body>
+    <div class="container grid">
+        <div class="card">
+            <h1>Panel de administración</h1>
+            <p class="badge">ADMIN</p>
+        </div>
+
+        <div class="card">
+            <h2>Reservas pendientes</h2>
+            <table class="table" id="tablaPend">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Área</th>
+                        <th>Rango</th>
+                        <th>Asistentes</th>
+                        <th>Notas</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Bloquear horarios</h2>
+            <div class="grid grid-3">
+                <div><label>Área</label><select id="blk-area"></select></div>
+                <div><label>Inicio</label><input type="datetime-local" id="blk-inicio"></div>
+                <div><label>Fin</label><input type="datetime-local" id="blk-fin"></div>
+            </div>
+            <div class="mt12"><label>Motivo</label><input id="blk-motivo"
+                    placeholder="Mantenimiento, limpieza, evento, ..."></div>
+            <div class="row mt16">
+                <button id="btnBlk" class="warn">Crear bloqueo</button>
+                <button id="btnBlkReload" class="ghost right">Actualizar lista</button>
+            </div>
+            <table class="table mt16" id="tablaBloq">
+                <thead>
+                    <tr>
+                        <th>Área</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Motivo</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Pagos recientes</h2>
+            <table class="table" id="tablaPagos">
+                <thead>
+                    <tr>
+                        <th>ID Pago</th>
+                        <th>ID Factura</th>
+                        <th>Responsable</th>
+                        <th>Área</th>
+                        <th>Monto</th>
+                        <th>Método</th>
+                        <th>Ref</th>
+                        <th>Estado Factura</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-backdrop"></div>
+    <div class="toast"></div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/script_admin_reservas.js"></script>
+</body>
+
+</html>

@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
   let intentosFallidos = 0;
   let bloqueado = false;
+  let twofaTempToken = null;
+  let twofaQrCache   = null;
 
   async function postJSON(url, body) {
     const resp = await fetch(url, {
@@ -66,11 +68,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
       // Camino CON 2FA → abrir sidebar y verificar código
       if (data && data.requires2FA === true) {
+        twofaTempToken = data.tempToken || null;
+        twofaQrCache   = data.qr || null;
         const sidebar = document.getElementById("twofaSidebar");
         const setupSec = document.getElementById("twofaSetup");
         const verifySec = document.getElementById("twofaVerify");
         const twofaQr = document.getElementById("twofaQr");
         const twofaConfirmBtn = document.getElementById("twofaConfirmBtn");
+        const btnShowQr = document.getElementById("twofaShowQrBtn");
+
+        // si NO hay setup (usuario ya tenía 2FA), ocultar el botón
+        if (!data.needSetup) {
+          if (btnShowQr) btnShowQr.style.display = "none";
+        } else {
+          if (btnShowQr) btnShowQr.style.display = ""; // visible
+        }
 
         // En este login solo verificamos (no hacemos setup aquí)
         if (setupSec) setupSec.style.display = "none";
@@ -107,6 +119,71 @@ document.addEventListener("DOMContentLoaded", async function () {
       mostrarMensajeLogin("No se pudo iniciar sesión. Inténtalo de nuevo");
     });
   }
+
+
+  // Referencias a elementos de la modal
+  const qrModal       = document.getElementById("qrModal");
+  const qrModalImg    = document.getElementById("qrModalImg");
+  const qrModalMsg    = document.getElementById("qrModalMsg");
+  const qrModalClose  = document.getElementById("qrModalClose");
+  const qrModalBackdrop = document.getElementById("qrModalBackdrop");
+
+  // Helper abrir/cerrar modal
+  function openQrModal()  { qrModal?.classList.add("open"); }
+  function closeQrModal() { qrModal?.classList.remove("open"); if (qrModalMsg) qrModalMsg.textContent = ""; }
+
+  // Cierres
+  qrModalClose?.addEventListener("click", closeQrModal);
+  qrModalBackdrop?.addEventListener("click", closeQrModal);
+
+  // Botón "Ver código QR"
+  document.getElementById("twofaShowQrBtn")?.addEventListener("click", async () => {
+    // 1) Si tenemos QR en caché (o backend lo trajo en /api/login), úsalo
+    if (twofaQrCache) {
+      if (qrModalImg) qrModalImg.src = twofaQrCache;
+      openQrModal();
+      return;
+    }
+
+    // 2) Si no hay cache, consultamos al backend (requiere tempToken válido)
+    if (!twofaTempToken) {
+      if (qrModalMsg) qrModalMsg.textContent = "No hay sesión temporal de 2FA. Intenta ingresar de nuevo.";
+      openQrModal();
+      return;
+    }
+
+    try {
+      const resp = await fetch("/api/2fa/qr", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ tempToken: twofaTempToken })
+      });
+      const data = await resp.json();
+
+      if (!resp.ok) {
+        if (qrModalMsg) qrModalMsg.textContent = data?.mensaje || "No se pudo obtener el QR.";
+        openQrModal();
+        return;
+      }
+
+      // Esperamos { qr: "data:image/png;base64,..." }
+      if (!data?.qr) {
+        if (qrModalMsg) qrModalMsg.textContent = "Este usuario ya tiene 2FA configurado o el QR no está disponible.";
+        openQrModal();
+        return;
+      }
+
+      twofaQrCache = data.qr;
+      if (qrModalImg) qrModalImg.src = twofaQrCache;
+      openQrModal();
+
+    } catch (e) {
+      if (qrModalMsg) qrModalMsg.textContent = "Error al solicitar el QR.";
+      openQrModal();
+    }
+  });
+
 });
 
 function bloquearLogin() {

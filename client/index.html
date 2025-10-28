@@ -37,6 +37,26 @@
             <div class="input_box">
                 <button type="button" id="twofaConfirmBtn" class="btn">Ingresar</button>
             </div>
+            <div class="input_box">
+                <button type="button" id="twofaShowQrBtn" class="btn" style="opacity:.85">
+                    Ver código QR
+                </button>
+            </div>
+        </div>
+    </div>
+    <!--MODAL para ver el codigo QR-->
+    <div id="qrModal" class="modal">
+        <div class="modal__backdrop" id="qrModalBackdrop"></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+            <div class="modal__header">
+                <h4 id="qrModalTitle">Código QR 2FA</h4>
+                <button type="button" class="modal__close" id="qrModalClose" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal__body">
+                <p>Escanéalo en Google Authenticator. Si ya configuraste 2FA, ver este QR no es necesario.</p>
+                <img id="qrModalImg" alt="QR 2FA" />
+                <div id="qrModalMsg" class="modal__msg"></div>
+            </div>
         </div>
     </div>
 
